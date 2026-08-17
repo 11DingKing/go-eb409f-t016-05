@@ -69,8 +69,6 @@ func Load(path string) (Config, error) {
 	// Clear the default address so an explicit http_addr in the file wins, but
 	// an omitted one is re-derived from the port below.
 	cfg.HTTPAddr = ""
-	cfg.Teams = nil
-	cfg.Cabins = nil
 	if err := json.Unmarshal(data, &cfg); err != nil {
 		return cfg, fmt.Errorf("parse config %s: %w", path, err)
 	}
